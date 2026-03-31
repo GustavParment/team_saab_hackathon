@@ -1,0 +1,1 @@
+/home/malin/flappy_ws/devel/.private/catkin/share/catkin/cmake/catkinConfig.cmake

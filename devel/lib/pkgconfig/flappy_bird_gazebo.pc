@@ -1,0 +1,1 @@
+/home/malin/flappy_ws/devel/.private/flappy_bird_gazebo/lib/pkgconfig/flappy_bird_gazebo.pc

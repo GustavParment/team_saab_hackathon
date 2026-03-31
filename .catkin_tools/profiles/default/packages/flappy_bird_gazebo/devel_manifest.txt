@@ -1,0 +1,7 @@
+flappy_bird_gazebo
+/home/malin/flappy_ws/devel/.private/flappy_bird_gazebo/share/flappy_bird_gazebo/cmake/flappy_bird_gazeboConfig.cmake /home/malin/flappy_ws/devel/share/flappy_bird_gazebo/cmake/flappy_bird_gazeboConfig.cmake
+/home/malin/flappy_ws/devel/.private/flappy_bird_gazebo/share/flappy_bird_gazebo/cmake/flappy_bird_gazeboConfig-version.cmake /home/malin/flappy_ws/devel/share/flappy_bird_gazebo/cmake/flappy_bird_gazeboConfig-version.cmake
+/home/malin/flappy_ws/devel/.private/flappy_bird_gazebo/lib/libflappyBirdPlugin.so /home/malin/flappy_ws/devel/lib/libflappyBirdPlugin.so
+/home/malin/flappy_ws/devel/.private/flappy_bird_gazebo/lib/libCameraMoverPlugin.so /home/malin/flappy_ws/devel/lib/libCameraMoverPlugin.so
+/home/malin/flappy_ws/devel/.private/flappy_bird_gazebo/lib/flappy_bird_gazebo/flyer.py /home/malin/flappy_ws/devel/lib/flappy_bird_gazebo/flyer.py
+/home/malin/flappy_ws/devel/.private/flappy_bird_gazebo/lib/pkgconfig/flappy_bird_gazebo.pc /home/malin/flappy_ws/devel/lib/pkgconfig/flappy_bird_gazebo.pc

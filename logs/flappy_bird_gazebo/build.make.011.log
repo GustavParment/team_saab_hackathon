@@ -1,0 +1,5 @@
+[35m[1mScanning dependencies of target flappyBirdPlugin[0m
+[ 50%] Built target CameraMoverPlugin
+[ 75%] [32mBuilding CXX object CMakeFiles/flappyBirdPlugin.dir/src/flappyBirdPlugin.cpp.o[0m
+[100%] [32m[1mLinking CXX shared library /home/malin/flappy_ws/devel/.private/flappy_bird_gazebo/lib/libflappyBirdPlugin.so[0m
+[100%] Built target flappyBirdPlugin

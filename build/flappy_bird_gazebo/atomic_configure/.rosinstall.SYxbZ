@@ -1,0 +1,2 @@
+- setup-file:
+    local-name: /home/malin/flappy_ws/devel/.private/flappy_bird_gazebo/setup.sh

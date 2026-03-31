@@ -1,0 +1,10 @@
+[01m[K/home/malin/flappy_ws/src/flappy_bird_gazebo/src/flappyBirdPlugin.cpp:[m[K In member function ‘[01m[Kvoid flappyBirdPlugin::spawnPipe(int, double, double, bool)[m[K’:
+[01m[K/home/malin/flappy_ws/src/flappy_bird_gazebo/src/flappyBirdPlugin.cpp:119:3:[m[K [01;31m[Kerror: [m[K‘[01m[Kspawn[m[K’ was not declared in this scope
+  119 |   [01;31m[Kspawn[m[K pipes
+      |   [01;31m[K^~~~~[m[K
+[01m[K/home/malin/flappy_ws/src/flappy_bird_gazebo/src/flappyBirdPlugin.cpp:125:3:[m[K [01;31m[Kerror: [m[K‘[01m[Kelse[m[K’ without a previous ‘[01m[Kif[m[K’
+  125 |   [01;31m[Kelse[m[K
+      |   [01;31m[K^~~~[m[K
+make[2]: *** [CMakeFiles/flappyBirdPlugin.dir/build.make:63: CMakeFiles/flappyBirdPlugin.dir/src/flappyBirdPlugin.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:319: CMakeFiles/flappyBirdPlugin.dir/all] Error 2
+make: *** [Makefile:141: all] Error 2

@@ -1,0 +1,1 @@
+/home/malin/flappy_ws/devel/.private/catkin/lib/python3/dist-packages/catkin/__init__.py

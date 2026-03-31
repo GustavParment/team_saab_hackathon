@@ -1,0 +1,8 @@
+prefix=/home/malin/flappy_ws/devel/.private/flappy_bird_gazebo
+
+Name: flappy_bird_gazebo
+Description: Description of flappy_bird_gazebo
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: gazebo_msgs roscpp
