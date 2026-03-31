@@ -26,4 +26,4 @@ run_safety_check:
   tags:
     - simulator
   script:
-    - ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "cd ~/hil_test && python3 flappy_monitor.py && python3 safety_check.py"
+    - ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "cd ~/hil_test && export ROS_MASTER_URI=http://100.95.113.108:11311 && python3 flappy_monitor.py && python3 safety_check.py"
