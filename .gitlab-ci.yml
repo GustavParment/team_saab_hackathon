@@ -16,7 +16,7 @@ hil_test:
     - echo "Waiting for collision..."
     - |
       SECONDS=0
-      while [ $SECONDS -lt 10 ]; do
+      while [ $SECONDS -lt 15 ]; do
         if grep -q "Collision detected!" /tmp/sim_output.log 2>/dev/null; then
           echo "FAIL — Collision detected! Bird crashed."
           kill $SIM_PID 2>/dev/null
@@ -29,6 +29,6 @@ hil_test:
         fi
         sleep 1
       done
-      echo "PASS — No collision detected within 10 seconds."
+      echo "PASS — No collision detected within 15 seconds."
       kill $SIM_PID 2>/dev/null
       exit 0
