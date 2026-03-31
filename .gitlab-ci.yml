@@ -7,6 +7,9 @@ hil_test:
     - simulator
   script:
     - export DISPLAY=:0
+    - killall -9 gzserver gzclient rosmaster roslaunch 2>/dev/null || true
+    - rm -f /tmp/sim_output.log
+    - sleep 2
     - source /home/malin/hil-pipeline/devel/setup.bash
     - roslaunch flappy_bird_gazebo flappy_bird.launch 2>&1 | tee /tmp/sim_output.log &
     - SIM_PID=$!
