@@ -1,6 +1,29 @@
-hil_test:
-  variables:
-    ROS_MASTER_URI: "http://<robotdatorns-IP>:11311"
+stages:
+  - simulate
+  - deploy
+  - test
+
+start_simulator:
+  stage: simulate
+  tags:
+    - simulator
   script:
-    - python flappy_monitor.py
-    - python safety_check.py
+    - bash start_simulator.sh &
+    - sleep 10
+
+deploy_to_hil:
+  stage: deploy
+  tags:
+    - simulator
+  script:
+    - ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "mkdir -p ~/hil_test"
+    - cat safety_check.py | ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "cat > ~/hil_test/safety_check.py"
+    - cat flappy_monitor.py | ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "cat > ~/hil_test/flappy_monitor.py"
+    - cat sensor_output.json | ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "cat > ~/hil_test/sensor_output.json"
+
+run_safety_check:
+  stage: test
+  tags:
+    - simulator
+  script:
+    - ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "cd ~/hil_test && python3 flappy_monitor.py && python3 safety_check.py"
