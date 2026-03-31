@@ -1,29 +1,25 @@
 stages:
-  - simulate
-  - deploy
   - test
 
-start_simulator:
-  stage: simulate
-  tags:
-    - simulator
-  script:
-    - bash start_simulator.sh &
-    - sleep 10
-
-deploy_to_hil:
-  stage: deploy
-  tags:
-    - simulator
-  script:
-    - ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "mkdir -p ~/hil_test"
-    - cat safety_check.py | ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "cat > ~/hil_test/safety_check.py"
-    - cat flappy_monitor.py | ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "cat > ~/hil_test/flappy_monitor.py"
-    - cat sensor_output.json | ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "cat > ~/hil_test/sensor_output.json"
-
-run_safety_check:
+hil_test:
   stage: test
   tags:
     - simulator
   script:
-    - ssh -o ProxyCommand='nc -x localhost:1055 %h %p' -o StrictHostKeyChecking=no jonna@100.109.1.124 "cd ~/hil_test && export ROS_MASTER_URI=http://100.95.113.108:11311 && python3 flappy_monitor.py && python3 safety_check.py"
+    - source /home/malin/hil-pipeline/devel/setup.bash
+    - roslaunch flappy_bird_gazebo flappy_bird.launch 2>&1 | tee /tmp/sim_output.log &
+    - SIM_PID=$!
+    - echo "Waiting for collision..."
+    - |
+      while true; do
+        if grep -q "Collision detected!" /tmp/sim_output.log 2>/dev/null; then
+          echo "FAIL — Collision detected! Bird crashed."
+          kill $SIM_PID 2>/dev/null
+          exit 1
+        fi
+        if ! kill -0 $SIM_PID 2>/dev/null; then
+          echo "Simulator exited unexpectedly"
+          exit 1
+        fi
+        sleep 1
+      done
