@@ -1,3 +1,6 @@
 hil_test:
+  variables:
+    ROS_MASTER_URI: "http://<robotdatorns-IP>:11311"
   script:
+    - python flappy_monitor.py
     - python safety_check.py
